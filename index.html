@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Plan en Cinta · 11 meses</title>
+<meta name="theme-color" content="#FF5A3C">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- iOS: pantalla completa + icono -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Plan Cinta">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{
+  --bg:#EDF0F3; --card:#FFFFFF; --ink:#16202B; --muted:#69757F; --line:#E3E7EB;
+  --coral:#FF5A3C; --teal:#0F9E8C; --amber:#F0A100;
+  --disp:'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --body:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{font-family:var(--body); background:var(--bg); color:var(--ink);
+  padding-top:env(safe-area-inset-top); }
+input:focus{outline:none;}
+button{font-family:var(--body);}
+.wrap{max-width:480px; margin:0 auto; padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+.disp{font-family:var(--disp);}
+/* header */
+header{padding:22px 18px 14px;}
+.eyebrow{font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--coral); font-weight:700;}
+h1{font-family:var(--disp); font-size:30px; font-weight:700; margin:2px 0 0;}
+.subline{color:var(--muted); font-size:14px;}
+.belt{display:flex; gap:3px; height:16px; border-radius:6px; overflow:hidden; border:1px solid var(--line); margin-top:16px;}
+.belt span{flex:1;}
+.beltnums{display:flex; justify-content:space-between; margin-top:4px;}
+.beltnums b{font-size:9px; width:9.09%; text-align:center; color:var(--muted); font-weight:500;}
+.beltnums b.on{color:var(--coral); font-weight:700;}
+.stats{display:flex; gap:8px; margin-top:12px;}
+.stat{flex:1; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 10px;}
+.stat .l{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px;}
+.stat .v{font-family:var(--disp); font-size:17px; font-weight:700; margin-top:2px;}
+main{padding:0 14px;}
+/* week nav */
+.weeknav{display:flex; align-items:center; justify-content:space-between; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:10px;}
+.navbtn{width:38px; height:38px; border-radius:10px; border:1px solid var(--line); background:#F4F6F8; font-size:22px; color:var(--ink); font-weight:700;}
+.weeknav .t{text-align:center;}
+.weeknav .t .top{font-family:var(--disp); font-weight:700; font-size:16px;}
+.weeknav .t .bot{font-size:12px; color:var(--muted);}
+/* phase box */
+.phase{background:var(--ink); color:#fff; border-radius:14px; padding:12px 14px; margin-bottom:12px;}
+.phase .lead{font-size:13px; line-height:1.5;}
+.chips{display:flex; gap:14px; margin-top:8px; flex-wrap:wrap; font-size:12px;}
+.chips span{color:#9fb0bd;} .chips b{color:#fff;} .chips b.am{color:var(--amber);}
+/* day card */
+.day{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:9px; display:flex; gap:12px; align-items:flex-start;}
+.day.done{border-color:var(--coral); border-left-color:var(--coral);}
+.check{width:30px; height:30px; border-radius:9px; flex-shrink:0; margin-top:2px; border:2px solid #C7CFD6; background:transparent; color:#fff; font-size:16px; font-weight:700;}
+.day.done .check{border-color:var(--coral); background:var(--coral);}
+.day .head{display:flex; align-items:center; gap:8px;}
+.day .num{font-family:var(--disp); font-weight:700; font-size:15px;}
+.tag{font-size:10px; font-weight:700; color:var(--coral); background:#FFEDE8; padding:2px 7px; border-radius:20px; text-transform:uppercase; letter-spacing:.5px;}
+.day .label{font-size:13.5px; font-weight:600; margin-top:3px;}
+.day .detail{font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.45;}
+.kcalrow{display:flex; align-items:center; gap:8px; margin-top:9px; font-size:11px; color:var(--muted);}
+.kcalrow input{width:64px; font-family:var(--disp); font-weight:700; font-size:14px; color:var(--amber); border:1px solid var(--line); border-radius:8px; padding:4px 8px; text-align:center;}
+.dot{color:var(--line);}
+/* generic card */
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px;}
+.card h3{font-family:var(--disp); font-weight:700; margin:0 0 10px; font-size:15px;}
+.field{flex:1;}
+.field .l{font-size:11px; color:var(--muted);}
+.field .box{display:flex; align-items:center; border:1px solid var(--line); border-radius:10px; margin-top:4px; padding:0 10px; background:#FAFBFC;}
+.field input{flex:1; border:none; background:transparent; font-family:var(--disp); font-weight:700; font-size:17px; padding:10px 0; color:var(--ink); width:100%;}
+.field .sfx{font-size:12px; color:var(--muted);}
+.btn{width:100%; margin-top:12px; padding:12px; border-radius:10px; border:none; color:#fff; font-weight:700; font-size:14px;}
+.row{display:flex; gap:10px;}
+.bigkcal{font-family:var(--disp); font-size:38px; font-weight:700; color:var(--amber); line-height:1.1; margin-top:4px;}
+.bigkcal small{font-size:18px; color:var(--muted); font-weight:600;}
+.note{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5;}
+.empty{color:var(--muted); font-size:13px; padding:18px 4px;}
+/* bottom nav */
+nav.tabs{position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom);}
+nav.tabs .inner{max-width:480px; margin:0 auto; display:flex;}
+nav.tabs button{flex:1; padding:10px 0 14px; border:none; background:transparent; color:var(--muted);}
+nav.tabs button .i{font-size:19px; line-height:1;}
+nav.tabs button .lb{font-size:11px; margin-top:4px; font-weight:500;}
+nav.tabs button.on{color:var(--coral);} nav.tabs button.on .lb{font-weight:700;}
+/* tabla peso diario */
+.wtab{width:100%; border-collapse:collapse;}
+.wtab td{padding:7px 0; border-bottom:1px solid var(--line); vertical-align:middle;}
+.wtab tr:last-child td{border-bottom:none;}
+.wtab .dw{font-family:var(--disp); font-weight:700; font-size:13px; text-transform:capitalize; width:46px;}
+.wtab .dd{font-size:12px; color:var(--muted); width:52px;}
+.wtab .di{text-align:right;}
+.wtab .di input{width:78px; font-family:var(--disp); font-weight:700; font-size:16px; color:var(--teal);
+  border:1px solid var(--line); border-radius:9px; padding:7px 8px; text-align:center; background:#FAFBFC;}
+.wtab .di span{font-size:11px; color:var(--muted); margin-left:6px;}
+.wtab tr.today .dw{color:var(--coral);}
+.wtab tr.today .di input{border-color:var(--coral);}
+.avgbox{display:flex; justify-content:space-between; align-items:flex-end; margin-top:12px; padding-top:12px; border-top:2px solid var(--line);}
+.avgbox .l{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px;}
+.avgbox .v{font-family:var(--disp); font-size:26px; font-weight:700; color:var(--teal); line-height:1.15; margin-top:2px;}
+.avgbox .v small{font-size:14px; color:var(--muted);}
+/* chart */
+.chart{width:100%; height:auto; display:block;}
+.legend{display:flex; gap:14px; padding:0 4px 6px; font-size:11px; color:var(--muted);}
+.legend i{display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle;}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div></div>
+<nav class="tabs"><div class="inner" id="tabs"></div></nav>
+
+<script>
+/* ===== Plan: 11 meses, progresivo en duración (45→90 min) e intensidad (3,5 km/h → carrera) ===== */
+var WEEKS=48, DAYS=6;
+var PHASES=[
+ {m:1,name:"Arranque suave",   min:45,met:3.0,walk:"3.5–4.0 km/h",jog:"—",        incline:"0–2%",interval:"Sumá 2 tramos de 5 min un poco más rápidos (4.2 km/h)"},
+ {m:2,name:"Base aeróbica",    min:50,met:3.5,walk:"4.0–4.5 km/h",jog:"—",        incline:"1–3%",interval:"4 series de 4 min a 4.5 km/h con 2 min suaves"},
+ {m:3,name:"Resistencia",      min:55,met:4.0,walk:"4.5–5.0 km/h",jog:"—",        incline:"2–4%",interval:"4 series de 5 min a 5.0 km/h con 2 min suaves"},
+ {m:4,name:"Primeros trotes",  min:60,met:4.7,walk:"5.0–5.5 km/h",jog:"6.5–7.0 km/h",incline:"2–4%",interval:"1 min trote (6.5) / 4 min caminata · 8–10 ciclos"},
+ {m:5,name:"Intervalos cortos",min:65,met:5.3,walk:"5.5 km/h",    jog:"7.0 km/h", incline:"2–4%",interval:"2 min trote / 3 min caminata · 10 ciclos"},
+ {m:6,name:"Equilibrio",       min:70,met:5.9,walk:"5.5 km/h",    jog:"7.5 km/h", incline:"2–4%",interval:"3 min trote / 2 min caminata · 10 ciclos"},
+ {m:7,name:"Más trote",        min:75,met:6.5,walk:"5.8 km/h",    jog:"7.5–8.0 km/h",incline:"1–3%",interval:"4 min trote / 2 min caminata + 1 bloque continuo de 8 min"},
+ {m:8,name:"Trote sostenido",  min:80,met:7.0,walk:"6.0 km/h",    jog:"8.0 km/h", incline:"1–3%",interval:"Bloques de 8–10 min de trote / 2 min caminata · 3–4 bloques"},
+ {m:9,name:"Carrera continua", min:85,met:7.6,walk:"6.0 km/h",    jog:"8.5 km/h", incline:"1–2%",interval:"Carrera continua de 15–20 min + 5 min caminata + repetir"},
+ {m:10,name:"Volumen",         min:88,met:8.1,walk:"6.0 km/h",    jog:"9.0 km/h", incline:"1–2%",interval:"Carrera continua 20–30 min + tramos de ritmo exigente"},
+ {m:11,name:"Consolidación",   min:90,met:8.6,walk:"6.0 km/h",    jog:"9.0–9.5 km/h",incline:"1–3%",interval:"Carrera sostenida con cambios de ritmo, 30–40 min"}
+];
+function phaseForWeek(w){return PHASES[Math.min(11, Math.ceil(w/(WEEKS/11)))-1];}
+function buildWeek(p){
+ var trote=p.jog!=="—";
+ return [
+  {type:"Constante",label:"Aeróbico constante",detail:"Caminata sostenida a "+p.walk+", inclinación 1–2%. Ritmo parejo y cómodo todo el bloque."},
+  {type:"Cuestas",label:"Inclinación",detail:"4–6 series de 4–5 min en inclinación "+p.incline+" a "+p.walk+", con 2 min en llano para recuperar."},
+  {type:"Intervalos",label:"Intervalos",detail:p.interval},
+  {type:"Ritmo",label:"Ritmo constante",detail:trote?("Trote continuo cómodo a "+p.jog+" en los tramos centrales; caminá a "+p.walk+" para entrar y salir."):("Caminata firme a "+p.walk+" sostenida, buscando que el ritmo no baje hacia el final.")},
+  {type:"Mixto",label:"Inclinación + intervalos",detail:"Combiná cuestas ("+p.incline+") con "+p.interval.toLowerCase()+". Alterná un bloque de cada uno."},
+  {type:"Larga suave",label:"Larga y suave",detail:(trote?"Caminata/trote":"Caminata")+" continuo y cómodo a "+p.walk+". Día de volumen a baja intensidad: deberías poder hablar sin agitarte."}
+ ];
+}
+var LB_TO_KG=0.453592;
+/* Acepta coma o punto como decimal: "194,9" y "194.9" -> 194.9 */
+function parseNum(v){
+ v=String(v).replace(",",".").replace(/[^0-9.]/g,"");
+ var i=v.indexOf("."); if(i>-1) v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,"");  // un solo punto
+ return v;
+}
+/* Muestra con coma decimal, como se escribe acá */
+function nf(n){ if(n==null) return "—"; return String(n).replace(".",","); }
+function estKcal(met,lb,min){return Math.round(met*(lb*LB_TO_KG)*(min/60));}
+
+/* ===== Estado / persistencia (localStorage en el celular) ===== */
+var KEY="treadmill_v1";
+/* Inicio del plan (AAAA-MM-DD). Cambiá solo esta línea si querés otro arranque. */
+var START_DATE="2026-07-20";  /* lunes */
+var DEFAULT={startDate:START_DATE,startWeight:null,goalWeight:null,sessions:{},weights:{},daily:{}};
+var state=load();
+function load(){
+ var s=Object.assign({},DEFAULT);
+ try{var r=localStorage.getItem(KEY); if(r) s=Object.assign({},DEFAULT,JSON.parse(r));}catch(e){}
+ s.startDate=START_DATE;              // la fecha de inicio manda siempre desde el código
+ if(!s.daily) s.daily={};             // compatibilidad con datos viejos
+ return s;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function pad(n){return String(n).padStart(2,"0");}
+function fmt(d){return pad(d.getDate())+"/"+pad(d.getMonth()+1);}
+function currentWeek(){var s=new Date(state.startDate+"T00:00:00"); var diff=Math.floor((Date.now()-s.getTime())/(7*864e5)); return Math.min(WEEKS,Math.max(1,diff+1));}
+function weekRange(w){var s=new Date(state.startDate+"T00:00:00"); s.setDate(s.getDate()+(w-1)*7); var e=new Date(s); e.setDate(e.getDate()+5); return fmt(s)+" – "+fmt(e);}
+/* Día del calendario para la semana w, día d (0=primer día del plan) */
+function dayDate(w,d){var s=new Date(state.startDate+"T00:00:00"); s.setDate(s.getDate()+(w-1)*7+d); return s;}
+var DOW=["dom","lun","mar","mié","jue","vie","sáb"];
+
+/* Promedio de los pesos diarios cargados en la semana w (null si no hay ninguno) */
+function weekAvg(w){
+ var vals=[];
+ for(var d=0;d<7;d++){var v=state.daily["w"+w+"d"+d]; if(v!=null) vals.push(v);}
+ if(!vals.length) return state.weights[w]!=null?state.weights[w]:null;   // dato viejo si existiera
+ var sum=vals.reduce(function(a,b){return a+b;},0);
+ return Math.round(sum/vals.length*10)/10;
+}
+function weekCount(w){var n=0; for(var d=0;d<7;d++){if(state.daily["w"+w+"d"+d]!=null) n++;} return n;}
+/* Todas las semanas con promedio, ordenadas */
+function avgSeries(){
+ var wk={};
+ Object.keys(state.daily).forEach(function(k){wk[Number(k.split("d")[0].slice(1))]=1;});
+ Object.keys(state.weights).forEach(function(k){wk[Number(k)]=1;});
+ return Object.keys(wk).map(Number).sort(function(a,b){return a-b;})
+   .map(function(w){return {x:w,y:weekAvg(w)};}).filter(function(p){return p.y!=null;});
+}
+function latestWeight(){var s=avgSeries(); if(s.length) return s[s.length-1].y; return state.startWeight||187;}
+
+var ui={tab:"plan", week:currentWeek()};
+
+/* ===== Render ===== */
+function render(){
+ document.getElementById("app").innerHTML = headerHTML() + (ui.tab==="plan"?planHTML():ui.tab==="peso"?weightHTML():calHTML());
+ document.getElementById("tabs").innerHTML = tabsHTML();
+ bind();
+}
+function headerHTML(){
+ var total=WEEKS*DAYS;
+ var done=Object.keys(state.sessions).filter(function(k){return state.sessions[k]&&state.sessions[k].done;}).length;
+ var pct=Math.round(done/total*100);
+ var cw=currentWeek(), curM=phaseForWeek(cw).m;
+ var seg="",nums="";
+ for(var i=1;i<=11;i++){
+   var past=i<curM, now=i===curM;
+   var bg= now?"var(--coral)": past?"#FFC9BD":"#DBE0E5";
+   var stripe=(past||now)?"background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.07) 0 5px,transparent 5px 10px);":"";
+   seg+='<span style="background:'+bg+';'+stripe+'"></span>';
+   nums+='<b class="'+(now?"on":"")+'">'+i+'</b>';
+ }
+ return '<header>'+
+  '<div class="eyebrow">Plan en cinta · 11 meses</div>'+
+  '<h1>'+pct+'%<span class="subline" style="font-family:var(--body);font-size:14px;font-weight:400;margin-left:10px;">'+done+' de '+total+' entrenamientos</span></h1>'+
+  '<div class="belt">'+seg+'</div><div class="beltnums">'+nums+'</div>'+
+  '<div class="stats">'+
+    stat("Mes actual",curM+" / 11")+stat("Semana",cw+" / "+WEEKS)+stat("Peso",state.startWeight?(nf(latestWeight())+" lb"):"—")+
+  '</div></header>';
+}
+function stat(l,v){return '<div class="stat"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>';}
+
+function planHTML(){
+ var p=phaseForWeek(ui.week), days=buildWeek(p), w=latestWeight(), est=estKcal(p.met,w,p.min), cw=currentWeek();
+ var h='<main>';
+ h+='<div class="weeknav"><button class="navbtn" data-act="prev">‹</button>'+
+    '<div class="t"><div class="top">Semana '+ui.week+' · Mes '+p.m+'</div>'+
+    '<div class="bot">'+p.name+' · '+weekRange(ui.week)+(ui.week===cw?" · hoy":"")+'</div></div>'+
+    '<button class="navbtn" data-act="next">›</button></div>';
+ h+='<div class="phase"><div class="lead">'+p.min+' min por sesión (5′ entrada · '+(p.min-10)+'′ trabajo · 5′ salida) · 6 días + 1 de descanso libre.</div>'+
+    '<div class="chips">'+
+      '<span>Duración <b>'+p.min+' min</b></span>'+
+      '<span>Caminata <b>'+p.walk+'</b></span>'+
+      '<span>Trote <b>'+p.jog+'</b></span>'+
+      '<span>Inclinación <b>'+p.incline+'</b></span>'+
+      '<span>Estimado <b class="am">'+est+' kcal</b></span>'+
+    '</div></div>';
+ for(var i=0;i<DAYS;i++){
+   var s=state.sessions["w"+ui.week+"d"+i]||{};
+   h+='<div class="day'+(s.done?" done":"")+'">'+
+      '<button class="check" data-toggle="'+i+'">'+(s.done?"✓":"")+'</button>'+
+      '<div style="flex:1">'+
+        '<div class="head"><span class="num">Día '+(i+1)+'</span><span class="tag">'+days[i].type+'</span></div>'+
+        '<div class="label">'+days[i].label+'</div>'+
+        '<div class="detail">'+days[i].detail+'</div>'+
+        '<div class="kcalrow"><span>Est. '+est+' kcal</span><span class="dot">·</span><span>Real</span>'+
+          '<input inputmode="numeric" data-kcal="'+i+'" placeholder="—" value="'+(s.kcal!=null?s.kcal:"")+'"><span>kcal</span></div>'+
+      '</div></div>';
+ }
+ return h+'</main>';
+}
+
+function weightHTML(){
+ var cur=latestWeight(), delta=state.startWeight!=null?(cur-state.startWeight):null;
+ var h='<main>';
+ h+='<div class="card"><h3>Tu punto de partida</h3><div class="row">'+
+    field("startW","Peso inicial","lb",state.startWeight!=null?state.startWeight:"")+
+    field("goalW","Meta (opcional)","lb",state.goalWeight!=null?state.goalWeight:"")+
+    '</div><button class="btn" style="background:var(--ink)" data-act="saveStart">Guardar referencia</button></div>';
+ /* Tabla de peso diario de la semana elegida */
+ var avg=weekAvg(ui.wweek), n=weekCount(ui.wweek), prevAvg=weekAvg(ui.wweek-1);
+ h+='<div class="card"><h3>Peso diario</h3>'+
+    '<div class="row" style="align-items:center;margin-bottom:12px"><button class="navbtn" data-act="wprev">‹</button>'+
+    '<span style="flex:1;text-align:center;font-weight:600">Semana '+ui.wweek+' <span style="color:var(--muted);font-weight:400">· '+weekRange(ui.wweek)+'</span></span>'+
+    '<button class="navbtn" data-act="wnext">›</button></div>'+
+    '<table class="wtab">';
+ for(var d=0;d<7;d++){
+   var dt=dayDate(ui.wweek,d), v=state.daily["w"+ui.wweek+"d"+d];
+   var isToday=dt.toDateString()===new Date().toDateString();
+   h+='<tr'+(isToday?' class="today"':'')+'>'+
+      '<td class="dw">'+DOW[dt.getDay()]+'</td>'+
+      '<td class="dd">'+fmt(dt)+'</td>'+
+      '<td class="di"><input inputmode="decimal" data-day="'+d+'" placeholder="—" value="'+(v!=null?nf(v):"")+'"><span>lb</span></td>'+
+      '</tr>';
+ }
+ h+='</table>';
+ h+='<div class="avgbox"><div><div class="l">Promedio semanal</div>'+
+    '<div class="v">'+(avg!=null?nf(avg)+' <small>lb</small>':'<small style="color:var(--muted)">sin datos</small>')+'</div></div>'+
+    '<div style="text-align:right">'+
+      '<div class="l">'+n+' de 7 días</div>'+
+      (avg!=null&&prevAvg!=null?'<div class="v" style="font-size:15px;color:'+((avg-prevAvg)<=0?'var(--teal)':'var(--coral)')+'">'+((avg-prevAvg)>0?"+":"")+nf((avg-prevAvg).toFixed(1))+' lb<span style="font-size:11px;color:var(--muted)"> vs. sem. anterior</span></div>':'')+
+    '</div></div>';
+ h+='<div class="note">Pesate siempre en el mismo momento (ideal: al levantarte, antes de desayunar). El promedio de la semana es más confiable que un día suelto, porque suaviza los cambios de líquidos.</div></div>';
+
+ if(delta!=null){
+   h+='<div class="stats" style="margin-bottom:12px">'+stat("Actual",nf(cur)+" lb")+stat("Variación",(delta>0?"+":"")+nf(delta.toFixed(1))+" lb")+
+      (state.goalWeight?stat("A la meta",nf((cur-state.goalWeight).toFixed(1))+" lb"):"")+'</div>';
+ }
+ var pts=[];
+ if(state.startWeight!=null) pts.push({x:0,y:state.startWeight});
+ avgSeries().forEach(function(p){pts.push(p);});
+ h+='<div class="card" style="padding:14px 6px 8px"><h3 style="padding-left:8px">Descenso de peso <span style="font-weight:500;color:var(--muted);font-size:12px">(promedio semanal)</span></h3>';
+ h+= pts.length<2 ? '<div class="empty" style="padding-left:14px">Cargá tu peso inicial y los pesos de al menos una semana para ver la curva.</div>'
+   : chart([{points:pts,color:"var(--teal)"}],{xfmt:function(v){return v===0?"Inicio":"S"+v;}, ref:state.goalWeight, refColor:"var(--coral)", ysfx:" lb"});
+ h+='</div>';
+ return h+'</main>';
+}
+
+function calHTML(){
+ var p=phaseForWeek(ui.week), w=latestWeight(), est=estKcal(p.met,w,p.min);
+ var byWeek={};
+ Object.keys(state.sessions).forEach(function(k){var s=state.sessions[k]; if(s&&s.kcal!=null){var wk=Number(k.split("d")[0].slice(1)); byWeek[wk]=(byWeek[wk]||0)+s.kcal;}});
+ var realPts=[],estPts=[];
+ Object.keys(byWeek).map(Number).sort(function(a,b){return a-b;}).forEach(function(wk){var pp=phaseForWeek(wk); realPts.push({x:wk,y:byWeek[wk]}); estPts.push({x:wk,y:estKcal(pp.met,w,pp.min)*DAYS});});
+ var realWeek=0,count=0;
+ for(var i=0;i<DAYS;i++){var s=state.sessions["w"+ui.week+"d"+i]; if(s&&s.kcal!=null){realWeek+=s.kcal;count++;}}
+ var estWeek=est*DAYS;
+ var h='<main>';
+ h+='<div class="card"><div class="stat" style="border:none;padding:0">'+
+    '<div class="l">Estimado por sesión · Mes '+p.m+' · '+p.min+' min</div></div>'+
+    '<div class="bigkcal">'+est+' <small>kcal</small></div>'+
+    '<div class="note">Estimado = MET ('+p.met+') × peso ('+nf(w)+' lb = '+(w*LB_TO_KG).toFixed(1)+' kg) × '+p.min+' min. La duración crece de 45 a 90 min, así que el gasto sube por intensidad y por tiempo. Actualizá tu peso en <b style="color:var(--teal)">Peso</b> y cargá el real de tu cinta o MyFitnessPal en cada día.</div></div>';
+ h+='<div class="stats" style="margin-bottom:12px">'+stat("Estimado semana",estWeek)+stat("Real cargado",realWeek)+stat("Sesiones",count+"/6")+'</div>';
+ h+='<div class="card" style="padding:14px 6px 8px"><h3 style="padding-left:8px">Real vs. estimado por semana</h3>';
+ h+='<div class="legend"><span><i style="background:var(--amber)"></i>Real</span><span><i style="background:var(--muted)"></i>Estimado</span></div>';
+ h+= realPts.length<1 ? '<div class="empty" style="padding-left:14px">Cargá las calorías reales en la pestaña Plan para ver la comparación.</div>'
+   : chart([{points:estPts,color:"var(--muted)",dashed:true},{points:realPts,color:"var(--amber)"}],{xfmt:function(v){return "S"+v;}});
+ return h+'</main>';
+}
+
+/* ===== Gráfico de líneas en SVG (sin librerías) ===== */
+function chart(series,opts){
+ opts=opts||{};
+ var W=320,H=220, L=40,R=12,T=12,B=26;
+ var xs=[],ys=[];
+ series.forEach(function(s){s.points.forEach(function(p){xs.push(p.x);ys.push(p.y);});});
+ if(opts.ref!=null) ys.push(opts.ref);
+ var xmin=Math.min.apply(null,xs), xmax=Math.max.apply(null,xs);
+ var ymin=Math.min.apply(null,ys), ymax=Math.max.apply(null,ys);
+ if(xmax===xmin) xmax=xmin+1;
+ var pad=(ymax-ymin)*0.12||1; ymin-=pad; ymax+=pad;
+ function X(v){return L+(v-xmin)/(xmax-xmin)*(W-L-R);}
+ function Y(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-B);}
+ var svg='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">';
+ // grid + y labels
+ for(var g=0;g<=3;g++){
+   var yv=ymin+(ymax-ymin)*g/3, y=Y(yv);
+   svg+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#E3E7EB"/>';
+   svg+='<text x="'+(L-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="#69757F">'+Math.round(yv)+(opts.ysfx||"")+'</text>';
+ }
+ // x labels (hasta 6)
+ var allx=xs.filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(a,b){return a-b;});
+ var step=Math.ceil(allx.length/6)||1;
+ allx.forEach(function(v,i){ if(i%step===0||i===allx.length-1){ svg+='<text x="'+X(v)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#69757F">'+(opts.xfmt?opts.xfmt(v):v)+'</text>'; }});
+ // ref line
+ if(opts.ref!=null){ var ry=Y(opts.ref); svg+='<line x1="'+L+'" y1="'+ry+'" x2="'+(W-R)+'" y2="'+ry+'" stroke="'+(opts.refColor||"#FF5A3C")+'" stroke-dasharray="4 4"/><text x="'+(W-R)+'" y="'+(ry-4)+'" text-anchor="end" font-size="10" fill="'+(opts.refColor||"#FF5A3C")+'">meta</text>'; }
+ // series
+ series.forEach(function(s){
+   var d=s.points.map(function(p,i){return (i?"L":"M")+X(p.x)+" "+Y(p.y);}).join(" ");
+   svg+='<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'+(s.dashed?' stroke-dasharray="5 4" stroke-width="2"':'')+'/>';
+   if(!s.dashed) s.points.forEach(function(p){ svg+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="3" fill="'+s.color+'"/>'; });
+ });
+ return svg+'</svg>';
+}
+
+function field(id,label,sfx,val){
+ return '<label class="field"><span class="l">'+label+'</span><div class="box">'+
+   '<input id="'+id+'" inputmode="decimal" value="'+val+'" placeholder="—"><span class="sfx">'+sfx+'</span></div></label>';
+}
+function tabsHTML(){
+ var items=[["plan","Plan","▦"],["peso","Peso","⌇"],["cal","Calorías","◔"]];
+ return items.map(function(it){var on=ui.tab===it[0]; return '<button data-tab="'+it[0]+'" class="'+(on?"on":"")+'"><div class="i">'+it[2]+'</div><div class="lb">'+it[1]+'</div></button>';}).join("");
+}
+
+/* ===== Eventos ===== */
+function bind(){
+ document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){ui.tab=b.dataset.tab; render();};});
+ document.querySelectorAll("[data-toggle]").forEach(function(b){b.onclick=function(){
+   var i=b.dataset.toggle, k="w"+ui.week+"d"+i, prev=state.sessions[k]||{};
+   state.sessions[k]=Object.assign({},prev,{done:!prev.done}); save(); render();
+ };});
+ document.querySelectorAll("[data-kcal]").forEach(function(inp){inp.onchange=function(){
+   var i=inp.dataset.kcal, k="w"+ui.week+"d"+i, prev=state.sessions[k]||{};
+   var v=inp.value.replace(/[^0-9]/g,""); state.sessions[k]=Object.assign({},prev,{kcal:v===""?null:Number(v)}); save(); render();
+ };});
+ var prev=document.querySelector('[data-act="prev"]'); if(prev) prev.onclick=function(){ui.week=Math.max(1,ui.week-1);render();};
+ var next=document.querySelector('[data-act="next"]'); if(next) next.onclick=function(){ui.week=Math.min(WEEKS,ui.week+1);render();};
+ var ss=document.querySelector('[data-act="saveStart"]'); if(ss) ss.onclick=function(){
+   var sw=parseNum(document.getElementById("startW").value), gw=parseNum(document.getElementById("goalW").value);
+   state.startWeight=sw?Number(sw):null; state.goalWeight=gw?Number(gw):null; save(); render();
+ };
+ var wp=document.querySelector('[data-act="wprev"]'); if(wp) wp.onclick=function(){ui.wweek=Math.max(1,ui.wweek-1);render();};
+ var wn=document.querySelector('[data-act="wnext"]'); if(wn) wn.onclick=function(){ui.wweek=Math.min(WEEKS,ui.wweek+1);render();};
+ document.querySelectorAll("[data-day]").forEach(function(inp){inp.onchange=function(){
+   var k="w"+ui.wweek+"d"+inp.dataset.day, v=parseNum(inp.value);
+   if(v==="") delete state.daily[k]; else state.daily[k]=Number(v);
+   save(); render();
+ };});
+}
+if(ui.wweek===undefined) ui.wweek=currentWeek();
+
+/* ===== Service worker (offline) ===== */
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+
+render();
+</script>
+</body>
+</html>
